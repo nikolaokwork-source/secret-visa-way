@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Secret Visa Way — віза в США по кроках</title>
+  <meta name="description" content="Допомагаємо отримати візу в США: анкета DS-160, запис на співбесіду, пакет документів, підготовка до інтерв'ю. Залиште заявку — передзвонимо.">
+  <meta name="theme-color" content="#0b0f17">
+  <meta property="og:title" content="Secret Visa Way — віза в США по кроках">
+  <meta property="og:description" content="DS-160, запис на співбесіду, документи та підготовка до інтерв'ю. Залиште заявку — передзвонимо.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0f17'/><circle cx='16' cy='13' r='5' fill='%23ffb547'/><path d='M13.5 16h5l1.5 9h-8z' fill='%23ffb547'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;700;800&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    /* Екран завантаження: показуємо при кожному відкритті, крім випадку, коли в системі вимкнено анімації */
+    (function (d) {
+      var h = d.documentElement;
+      h.classList.add("js");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        h.classList.add("is-loading", "is-locked");
+        setTimeout(function () { h.classList.remove("is-loading", "is-locked"); }, 5000); // запобіжник
+      }
+    })(document);
+  </script>
+</head>
+<body>
+
+<!-- LOADER: ключ входить у замкову щілину, повертається — і «двері» відчиняються -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__door loader__door--l"></div>
+  <div class="loader__door loader__door--r"></div>
+  <div class="loader__stage">
+    <div class="loader__lock">
+      <svg class="loader__face" viewBox="0 0 140 140">
+        <rect width="140" height="140" rx="34"/>
+        <g class="loader__hole"><circle cx="70" cy="60" r="16"/><path d="M61 68h18l6 38H55z"/></g>
+      </svg>
+      <span class="loader__ring"></span>
+      <svg class="loader__key" viewBox="0 0 40 120">
+        <path fill-rule="evenodd" d="M20 2a16 16 0 1 1 0 32 16 16 0 0 1 0-32zm0 9a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+        <rect x="16.5" y="32" width="7" height="86" rx="2"/>
+        <rect x="23" y="84" width="9" height="7" rx="1.5"/>
+        <rect x="23" y="98" width="6" height="6" rx="1.5"/>
+      </svg>
+    </div>
+    <p class="loader__text" translate="no">Secret Visa Way</p>
+  </div>
+</div>
+
+<a class="skip" href="#main">Перейти до змісту</a>
+
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a href="#top" class="logo" aria-label="Secret Visa Way — на початок" translate="no">
+      <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><circle cx="16" cy="13" r="5"/><path d="M13.5 16h5l1.5 9h-8z"/></svg>
+      <span class="logo__text" data-brand>Secret Visa Way</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Головне меню">
+      <a href="#services">Послуги</a>
+      <a href="#helper">Яка віза?</a>
+      <a href="#steps">Маршрут</a>
+      <a href="#prices">Ціни</a>
+      <a href="#faq">Питання</a>
+    </nav>
+    <a href="#request" class="btn btn--small header__cta">Залишити заявку</a>
+    <button type="button" class="burger" id="burger" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="label"><span class="dot" aria-hidden="true"></span>Візи до США · консультації та супровід</p>
+        <h1>Знаємо шлях до&nbsp;візи в&nbsp;США. <span class="accent">Проведемо ним&nbsp;вас.</span></h1>
+        <p class="lead">Заповнимо DS-160, запишемо на співбесіду, зберемо документи й підготуємо до розмови з консулом. На кожному етапі ви точно знаєте, що робити далі.</p>
+        <div class="hero__actions">
+          <a href="#request" class="btn">Передзвоніть мені</a>
+          <a href="#helper" class="btn btn--ghost">Підібрати тип візи</a>
+        </div>
+      </div>
+
+      <!-- departure board + boarding pass -->
+      <div class="hero__visual">
+        <div class="board" role="img" aria-label="Табло вильотів: напрямки до США зі статусом «Віза готова»">
+          <div class="board__head" aria-hidden="true">
+            <span>Departures</span><span>Виліт</span><span class="board__clock" id="clock">09:41</span>
+          </div>
+          <ul class="board__rows" id="board" aria-hidden="true">
+            <li><span class="b-time">10:25</span><span class="b-city">NEW YORK</span><span class="b-st ok">ВІЗА ✓</span></li>
+            <li><span class="b-time">11:40</span><span class="b-city">CHICAGO</span><span class="b-st ok">ВІЗА ✓</span></li>
+            <li><span class="b-time">13:05</span><span class="b-city">MIAMI</span><span class="b-st">DS-160</span></li>
+            <li><span class="b-time">15:50</span><span class="b-city">LOS ANGELES</span><span class="b-st">ІНТЕРВ'Ю</span></li>
+            <li><span class="b-time">18:15</span><span class="b-city">SAN DIEGO</span><span class="b-st ok">ВІЗА ✓</span></li>
+          </ul>
+        </div>
+
+        <div class="pass" aria-hidden="true">
+          <div class="pass__main">
+            <div class="pass__row"><span class="pass__k">Passenger</span><span class="pass__k">Class</span></div>
+            <div class="pass__row"><b>YOU</b><b>B1/B2</b></div>
+            <div class="pass__route">
+              <div><b>KBP</b><small>Київ</small></div>
+              <svg viewBox="0 0 64 16"><path d="M0 8h56" stroke-dasharray="3 4"/><path d="M52 3l8 5-8 5"/></svg>
+              <div><b>JFK</b><small>New York</small></div>
+            </div>
+          </div>
+          <div class="pass__stub">
+            <span class="pass__k">Gate</span><b>S·V·W</b>
+            <span class="pass__bar"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <ul class="facts">
+        <li><b>24 год</b><span>відповідаємо на&nbsp;заявку</span></li>
+        <li><b>B · F · J</b><span>туризм, навчання, обмін</span></li>
+        <li><b>Онлайн</b><span>з будь-якого міста</span></li>
+        <li><b>$0</b><span>перша консультація безкоштовна</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section__head">
+        <p class="label">01 / Послуги</p>
+        <h2>Беремо на себе все, що пов'язано з&nbsp;візою</h2>
+        <p class="section__sub">Повний супровід або лише окремий етап — як вам зручніше.</p>
+      </div>
+      <div class="services">
+        <article class="service">
+          <span class="service__code">CONSULT</span>
+          <h3>Консультація і вибір візи</h3>
+          <p>Розберемо мету поїздки й вашу ситуацію, підкажемо категорію і чесно оцінимо шанси.</p>
+        </article>
+        <article class="service">
+          <span class="service__code">DS-160</span>
+          <h3>Анкета DS-160</h3>
+          <p>Заповнюємо англійською без суперечностей — саме анкету консул читає першою.</p>
+        </article>
+        <article class="service">
+          <span class="service__code">BOOKING</span>
+          <h3>Запис на співбесіду</h3>
+          <p>Профіль, оплата консульського збору, пошук зручної дати та консульства.</p>
+        </article>
+        <article class="service">
+          <span class="service__code">DOCS</span>
+          <h3>Пакет документів</h3>
+          <p>Персональний чек-лист, перевірка довідок і виписок, допомога з перекладами.</p>
+        </article>
+        <article class="service">
+          <span class="service__code">INTERVIEW</span>
+          <h3>Підготовка до інтерв'ю</h3>
+          <p>Тренувальна співбесіда з типовими питаннями — щоб відповідати впевнено й коротко.</p>
+        </article>
+        <article class="service">
+          <span class="service__code">214(B)</span>
+          <h3>Після відмови</h3>
+          <p>Розберемо причину відмови, що змінити і коли має сенс подаватися знову.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISA HELPER -->
+  <section class="section section--alt" id="helper">
+    <div class="container helper">
+      <div class="helper__intro">
+        <p class="label">02 / Швидкий підбір</p>
+        <h2>Яка віза вам потрібна?</h2>
+        <p class="section__sub">Оберіть мету поїздки — покажемо найімовірніший тип візи. Остаточно підтвердимо на консультації.</p>
+      </div>
+      <div class="helper__box">
+        <div class="chips" role="group" aria-label="Мета поїздки">
+          <button type="button" class="chip" data-visa="b2" aria-pressed="false">Туризм / відвідати рідних</button>
+          <button type="button" class="chip" data-visa="b1" aria-pressed="false">Ділова поїздка, конференція</button>
+          <button type="button" class="chip" data-visa="f1" aria-pressed="false">Навчання в університеті</button>
+          <button type="button" class="chip" data-visa="j1" aria-pressed="false">Work &amp; Travel, стажування, au pair</button>
+          <button type="button" class="chip" data-visa="m1" aria-pressed="false">Курси, проф. навчання</button>
+          <button type="button" class="chip" data-visa="other" aria-pressed="false">Робота / інше</button>
+        </div>
+        <div class="helper__result" id="helperResult" aria-live="polite">
+          <p class="helper__placeholder">Оберіть варіант вище, щоб побачити тип візи.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="section" id="steps">
+    <div class="container">
+      <div class="section__head">
+        <p class="label">03 / Маршрут</p>
+        <h2>Від заявки до співбесіди — 5&nbsp;зупинок</h2>
+      </div>
+      <div class="route-wrap">
+      <div class="route__track" aria-hidden="true">
+        <span class="route__fly"><svg class="route__plane" viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></span>
+      </div>
+      <ol class="route">
+        <li><span class="route__n">A</span><h3>Заявка</h3><p>Ви залишаєте контакти, ми передзвонюємо або пишемо в месенджер.</p></li>
+        <li><span class="route__n">B</span><h3>Консультація</h3><p>Обговорюємо мету, терміни й документи. Фіксуємо план і вартість.</p></li>
+        <li><span class="route__n">C</span><h3>Анкета і запис</h3><p>Заповнюємо DS-160, оплачуємо збір, бронюємо дату співбесіди.</p></li>
+        <li><span class="route__n">D</span><h3>Документи</h3><p>Збираємо й перевіряємо пакет за персональним чек-листом.</p></li>
+        <li><span class="route__n">E</span><h3>Підготовка</h3><p>Тренуємо інтерв'ю. Після — допомагаємо з наступними кроками.</p></li>
+      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="section section--alt" id="prices">
+    <div class="container">
+      <div class="section__head">
+        <p class="label">04 / Ціни</p>
+        <h2>Прозора вартість</h2>
+        <p class="section__sub">Консульський збір оплачується окремо — його встановлює Держдепартамент США.</p>
+      </div>
+      <div class="prices">
+        <div class="price">
+          <h3>Консультація</h3>
+          <p class="price__value"><b>Безкоштовно</b></p>
+          <ul>
+            <li>Розбір вашої ситуації</li>
+            <li>Вибір типу візи</li>
+            <li>Список документів</li>
+          </ul>
+          <a href="#request" class="btn btn--ghost" data-plan="Консультація">Записатися безкоштовно</a>
+        </div>
+        <div class="price price--accent">
+          <span class="price__badge">Найчастіше обирають</span>
+          <h3>Супровід B1/B2 під ключ</h3>
+          <p class="price__value"><b>$450</b></p>
+          <ul>
+            <li>Анкета DS-160</li>
+            <li>Запис на співбесіду</li>
+            <li>Перевірка документів</li>
+            <li>Тренувальне інтерв'ю</li>
+            <li>Зв'язок до самої поїздки</li>
+          </ul>
+          <a href="#request" class="btn" data-plan="Повний супровід">Обрати повний супровід</a>
+        </div>
+        <div class="price">
+          <h3>Окремий етап</h3>
+          <p class="price__value"><b>$200</b> <span>за етап</span></p>
+          <ul>
+            <li>Лише анкета DS-160</li>
+            <li>Або лише запис</li>
+            <li>Або лише підготовка до інтерв'ю</li>
+          </ul>
+          <a href="#request" class="btn btn--ghost" data-plan="Окремий етап">Обрати етап</a>
+        </div>
+      </div>
+
+      <div class="price-table-wrap">
+        <h3 class="price-table__title">Вартість за типом візи</h3>
+        <table class="price-table">
+          <thead>
+            <tr><th scope="col">Тип візи</th><th scope="col">Мета поїздки</th><th scope="col">Наші послуги</th><th scope="col">Консульський збір</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">B1/B2</th><td data-label="Мета">Туризм, гостьова, бізнес</td><td data-label="Наші послуги">$450</td><td data-label="Збір">$185</td></tr>
+            <tr><th scope="row">B1/B2</th><td data-label="Мета">Для дитини, яка подається з дорослим</td><td data-label="Наші послуги">$225</td><td data-label="Збір">$185</td></tr>
+            <tr><th scope="row">F-1</th><td data-label="Мета">Студентська віза під ключ</td><td data-label="Наші послуги">$500</td><td data-label="Збір">$185 + SEVIS $350</td></tr>
+            <tr><th scope="row">F-1</th><td data-label="Мета">Студентська, якщо вже є форма I-20</td><td data-label="Наші послуги">$450</td><td data-label="Збір">$185 + SEVIS $350</td></tr>
+            <tr><th scope="row">F-2</th><td data-label="Мета">Для родичів студента</td><td data-label="Наші послуги">$450</td><td data-label="Збір">$185</td></tr>
+            <tr><th scope="row">C1/D</th><td data-label="Мета">Віза моряка</td><td data-label="Наші послуги">$450</td><td data-label="Збір">$185</td></tr>
+            <tr><th scope="row">EB-1 / EB-3</th><td data-label="Мета">Віза талантів / грін-карта через роботодавця</td><td data-label="Наші послуги">від $6&nbsp;500</td><td data-label="Збір">розрахуємо індивідуально</td></tr>
+            <tr><th scope="row">DV</th><td data-label="Мета">Допомога з лотереєю грін-карт</td><td data-label="Наші послуги">€50</td><td data-label="Збір">реєстрація безкоштовна</td></tr>
+          </tbody>
+        </table>
+        <p class="price-table__note"><b>+$50</b> — за терміновість або нетиповий кейс (подача після відмови, різні громадянства чи прізвища в родині тощо). Консульський збір сплачується окремо, у гривнях за курсом посольства США, і не повертається.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container faq">
+      <div class="section__head">
+        <p class="label">05 / Питання</p>
+        <h2>Часті запитання</h2>
+      </div>
+      <div class="faq__list">
+        <details>
+          <summary>Ви гарантуєте отримання візи?</summary>
+          <p>Ні, і чесно кажемо про це. Рішення ухвалює лише консул на співбесіді. Ми робимо все, щоб анкета, документи й ваші відповіді були узгодженими й переконливими — це суттєво підвищує шанси.</p>
+        </details>
+        <details>
+          <summary>Де проходить співбесіда?</summary>
+          <p>У консульському відділі посольства США. Допоможемо обрати доступне консульство й дату з урахуванням поточних черг.</p>
+        </details>
+        <details>
+          <summary>Скільки часу займає весь процес?</summary>
+          <p>Анкету й запис зазвичай робимо за кілька днів. Далі все залежить від вільних дат на співбесіду — реалістичні терміни підкажемо на консультації.</p>
+        </details>
+        <details>
+          <summary>Чи можна подаватися після відмови?</summary>
+          <p>Так. Важливо зрозуміти причину відмови й змінити обставини або подачу — повторна заявка з тими самими даними часто має той самий результат.</p>
+        </details>
+        <details>
+          <summary>Чи працюєте ви дистанційно?</summary>
+          <p>Так, усе, крім самої співбесіди, можна зробити онлайн: дзвінки, месенджери, обмін документами.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- REQUEST FORM -->
+  <section class="section request" id="request">
+    <div class="container request__inner">
+      <div class="request__text">
+        <p class="label">06 / Заявка</p>
+        <h2>Залиште контакти — ми&nbsp;передзвонимо</h2>
+        <p class="section__sub">Відповімо протягом доби, розпитаємо про поїздку й підкажемо, з чого почати. Консультація безкоштовна й ні до чого не зобов'язує.</p>
+        <div class="contacts" id="contacts"><!-- filled from js/config.js --></div>
+      </div>
+
+      <form class="form" id="requestForm" novalidate>
+        <div class="field">
+          <label for="f-name">Ім'я</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Наприклад, Олена…" required>
+          <span class="field__error">Вкажіть ім'я — хоча б 2 літери</span>
+        </div>
+        <div class="field">
+          <label for="f-phone">Телефон</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" spellcheck="false" placeholder="+380 50 123 45 67…" required>
+          <span class="field__error">Перевірте номер: потрібно 10–12 цифр, наприклад +380 50 123 45 67</span>
+        </div>
+        <fieldset class="field">
+          <legend>Як зручніше зв'язатися?</legend>
+          <div class="radios">
+            <label><input type="radio" name="contact_via" value="Дзвінок" checked><span>Дзвінок</span></label>
+            <label><input type="radio" name="contact_via" value="Telegram"><span>Telegram</span></label>
+            <label><input type="radio" name="contact_via" value="Viber"><span>Viber</span></label>
+            <label><input type="radio" name="contact_via" value="WhatsApp"><span>WhatsApp</span></label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-visa">Тип візи / мета поїздки</label>
+          <select id="f-visa" name="visa_type" autocomplete="off">
+            <option value="Ще не знаю">Ще не знаю — потрібна безкоштовна консультація</option>
+            <option value="B1/B2 — туризм, гостини">B1/B2 — туризм, гостини</option>
+            <option value="B1 — ділова поїздка">B1 — ділова поїздка</option>
+            <option value="F-1 — навчання">F-1 — навчання</option>
+            <option value="J-1 — обмін, Work &amp; Travel">J-1 — обмін, Work &amp; Travel</option>
+            <option value="M-1 — курси">M-1 — курси</option>
+            <option value="F-2 — родичі студента">F-2 — родичі студента</option>
+            <option value="C1/D — віза моряка">C1/D — віза моряка</option>
+            <option value="EB-1 / EB-3 — таланти, грін-карта">EB-1 / EB-3 — таланти, грін-карта</option>
+            <option value="DV — лотерея грін-карт">DV — лотерея грін-карт</option>
+            <option value="Інше">Інше</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-msg">Коментар <span class="optional">(необов'язково)</span></label>
+          <textarea id="f-msg" name="message" rows="3" autocomplete="off" placeholder="Коли плануєте поїздку, чи були відмови раніше…"></textarea>
+        </div>
+        <input type="hidden" name="plan" id="f-plan" value="">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="consent">
+          <input type="checkbox" name="consent" id="f-consent" required>
+          <span>Погоджуюсь на обробку персональних даних для зв'язку зі мною</span>
+        </label>
+        <button type="submit" class="btn btn--block" id="submitBtn"><span class="spinner" aria-hidden="true"></span><span class="btn__label">Чекаю на дзвінок</span></button>
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <a href="#top" class="logo" translate="no">
+        <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><circle cx="16" cy="13" r="5"/><path d="M13.5 16h5l1.5 9h-8z"/></svg>
+        <span class="logo__text" data-brand>Secret Visa Way</span>
+      </a>
+      <p class="footer__note">Ми — незалежний консалтинг і не є представниками посольства чи Державного департаменту США. Рішення про видачу візи ухвалює виключно консульський офіцер.</p>
+    </div>
+    <p class="footer__copy">© <span id="year"></span> <span data-brand translate="no">Secret Visa Way</span></p>
+  </div>
+</footer>
+
+<a href="#request" class="sticky-cta is-hidden">Залишити заявку</a>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
