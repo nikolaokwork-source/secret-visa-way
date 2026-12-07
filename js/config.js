@@ -14,7 +14,14 @@ window.SITE_CONFIG = {
   email: "",          // наприклад "hello@visaway.com.ua"
 
   /*
-   * Куди надходять заявки з форми.
+   * ЗАЯВКИ В TELEGRAM (головний спосіб).
+   * Вставте сюди URL вебзастосунку Google Apps Script (закінчується на /exec).
+   * Інструкція — у файлі telegram-bridge/Code.gs.
+   */
+  telegramEndpoint: "https://script.google.com/macros/s/AKfycbwWJm8KirHFwMRqJIt1MggGBk6ogp5SAaY6K8EzCYSPzEf_KFLJrJVjIdYG0WGbHCYt/exec",
+
+  /*
+   * Запасний варіант — заявки на пошту.
    * Безкоштовний сервіс Web3Forms надсилає кожну заявку на вашу пошту:
    *   1) зайдіть на https://web3forms.com, введіть свою пошту → отримаєте Access Key;
    *   2) вставте його сюди.

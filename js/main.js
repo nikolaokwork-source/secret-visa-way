@@ -340,26 +340,38 @@
       "Коментар": $("#f-msg").value.trim() || "—"
     };
 
-    if (!cfg.web3formsKey) {
-      console.warn("[Демо-режим] Заявку не надіслано — додайте web3formsKey у js/config.js", data);
+    var request;
+    if (cfg.telegramEndpoint) {
+      // Google Apps Script → Telegram. text/plain keeps it a "simple" request (no CORS preflight).
+      request = fetch(cfg.telegramEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          name: data["Ім'я"], phone: data["Телефон"], contact_via: data["Зв'язок через"],
+          visa_type: data["Тип візи"], plan: data["Тариф"], message: data["Коментар"]
+        })
+      });
+    } else if (cfg.web3formsKey) {
+      var brand = cfg.brand || DEFAULT_BRAND;
+      request = fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(Object.assign({
+          access_key: cfg.web3formsKey,
+          subject: "Нова заявка з сайту " + brand + ": " + data["Ім'я"],
+          from_name: brand
+        }, data))
+      });
+    } else {
+      console.warn("[Демо-режим] Заявку не надіслано — додайте telegramEndpoint у js/config.js", data);
       showDone();
       return;
     }
 
     setBusy(true);
-    var brand = cfg.brand || DEFAULT_BRAND;
-    var payload = Object.assign({
-      access_key: cfg.web3formsKey,
-      subject: "Нова заявка з сайту " + brand + ": " + data["Ім'я"],
-      from_name: brand
-    }, data);
-
-    fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload)
-    })
+    request
       .then(function (r) { return r.json(); })
+      .then(function (res) { return { success: res && (res.success || res.ok), message: res && (res.message || res.error) }; })
       .then(function (res) {
         if (res && res.success) showDone();
         else throw new Error(res && res.message);
